@@ -1,23 +1,56 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { defineConfig, runnerImport, type HtmlTagDescriptor, type Plugin } from "vite";
 
-import { site } from "./src/content.ts";
+import { notFound, site } from "./src/content.ts";
 
 const meta = (key: "name" | "property", id: string, content: string): HtmlTagDescriptor => ({
   tag: "meta",
   attrs: { [key]: id, content },
 });
 
-/** Fills the page head from src/content.ts, so crawlers see it without running any script. */
-function headFromContent(): Plugin {
+const EMPTY_ROOT = '<div id="root"></div>';
+
+const notFoundPage = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${notFound.title}</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body style="margin: 0; padding: 20vh 1.25rem; background: #faf9f6; color: #252521; font-family: Georgia, serif">
+    <h1 style="font-weight: 500">${notFound.title}</h1>
+    <p><a href="/" style="color: #3e5645">${notFound.link}</a></p>
+  </body>
+</html>
+`;
+
+/**
+ * Puts the page's head and text into the built HTML, so search engines and AI assistants can read
+ * them without running any script, and adds the files they look for.
+ */
+function readableByCrawlers(): Plugin {
   let building = false;
   return {
-    name: "head-from-content",
+    name: "readable-by-crawlers",
     configResolved(config) {
       building = config.command === "build";
     },
-    transformIndexHtml() {
+    generateBundle() {
+      const emit = (fileName: string, source: string) => this.emitFile({ type: "asset", fileName, source });
+      // Without this file Cloudflare Pages answers every wrong address with the home page.
+      emit("404.html", notFoundPage);
+      if (!site.url) return;
+      emit("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+      emit(
+        "sitemap.xml",
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site.url}/</loc></url>\n</urlset>\n`,
+      );
+    },
+    async transformIndexHtml(html) {
       const image = `${site.url}/og-image.png`;
       const tags: HtmlTagDescriptor[] = [
         { tag: "title", children: site.title },
@@ -45,10 +78,16 @@ function headFromContent(): Plugin {
             ]
           : []),
       ];
+      if (building) {
+        if (!html.includes(EMPTY_ROOT)) throw new Error(`index.html must contain ${EMPTY_ROOT}`);
+        const { module } = await runnerImport<typeof import("./src/App.tsx")>("./src/App.tsx");
+        const text = renderToString(createElement(module.default));
+        html = html.replace(EMPTY_ROOT, () => `<div id="root">${text}</div>`);
+      }
       // At the end of the head: the charset has to come first.
-      return tags.map((tag) => ({ ...tag, injectTo: "head" }));
+      return { html, tags: tags.map((tag) => ({ ...tag, injectTo: "head" })) };
     },
   };
 }
 
-export default defineConfig({ plugins: [react(), tailwindcss(), headFromContent()] });
+export default defineConfig({ plugins: [react(), tailwindcss(), readableByCrawlers()] });

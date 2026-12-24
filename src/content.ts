@@ -6,7 +6,7 @@
 export const site = {
   name: "AfterWord",
   /** Browser tab, Google result and shared-link title. */
-  title: "AfterWord: keep your thoughts on the books you read",
+  title: "AfterWord: book notes and quotes app for Android",
   /** Google result and shared-link text. */
   description:
     "A free Android app for readers. Catch a thought, a quote or a photo of a page in seconds, and find it again later. No account, and your notes stay on your phone.",
@@ -157,6 +157,12 @@ export const install = {
   ],
   updateNote:
     "To update later, install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
+};
+
+/** The page shown for an address that doesn’t exist. */
+export const notFound = {
+  title: "This page doesn’t exist",
+  link: "Go to the AfterWord home page",
 };
 
 export const feedback = {
