@@ -1,0 +1,175 @@
+/**
+ * Everything on the website that you might want to change: text, links, images and settings.
+ * Edit this file, then build again.
+ */
+
+export const site = {
+  name: "AfterWord",
+  /** Browser tab, Google result and shared-link title. */
+  title: "AfterWord: keep your thoughts on the books you read",
+  /** Google result and shared-link text. */
+  description:
+    "A free Android app for readers. Catch a thought, a quote or a photo of a page in seconds, and find it again later. No account, and your notes stay on your phone.",
+  /** Describes public/og-image.png, the picture shown when the link is shared. */
+  imageAlt: "The AfterWord icon, an open book with a bookmark, and the words: Some thoughts stay.",
+  /** The final address without a slash at the end, e.g. "https://example.com". Shared-link images need it. */
+  url: "",
+  /** From Umami: Settings, Websites, Edit, Website ID. Empty means no analytics. */
+  umamiWebsiteId: "",
+  /**
+   * Which install steps to show.
+   * false: today's steps, also right after 2027 if you verify as an Android developer.
+   * true: Google's longer steps for apps from unverified developers.
+   */
+  showUnverifiedInstallSteps: false,
+};
+
+export const links = {
+  download: "https://github.com/SaiSumakar/afterword-releases/releases/latest/download/AfterWord.apk",
+  releases: "https://github.com/SaiSumakar/afterword-releases/releases",
+  source: "https://github.com/SaiSumakar/AfterWord",
+};
+
+/** Kept in two parts so the address is never written out on the page. */
+export const feedbackEmail = {
+  user: "dev.apps.support",
+  domain: "gmail.com",
+  subject: "Feedback about AfterWord",
+};
+
+export const downloadLabel = "Download APK";
+
+export const hero = {
+  tagline: "Some thoughts stay.",
+  intro: "Catch a thought while you’re reading, find it again in seconds, and come back to it later.",
+  /** Update the size when you publish a new APK. */
+  facts: ["Free", "Android 7 or later", "144 MB", "No account"],
+  exampleNote: {
+    caption: "An example note",
+    quote: "How many a man has dated a new era in his life from the reading of a book.",
+    thought: "Which book was that for me? I think I know, and I should read it again.",
+    book: "Walden",
+    author: "Henry David Thoreau",
+  },
+};
+
+export const why = {
+  title: "Why I built it",
+  paragraphs: [
+    "I love reading physical books, and I’m always finding a line I like or having a thought I want to hold on to. I tried highlighting. But a highlight lives inside the book, so if the book is lost, or on a shelf somewhere else, everything I marked is there too.",
+    "So I built AfterWord. It’s an easy way to capture a thought or a quote, search through all of them later, and keep track of what I’m reading, all in one place.",
+  ],
+};
+
+export const features = {
+  title: "What it does",
+  items: [
+    {
+      title: "Catch it before it’s gone",
+      text: "Write, photograph a page or record your voice, one tap from Home.",
+    },
+    {
+      title: "Quotes beside your thoughts",
+      text: "Keep the author’s words and your own together, with the page number.",
+    },
+    {
+      title: "Your books, in order",
+      text: "Scan a barcode to add a book, then keep track of the page you’re on.",
+    },
+    {
+      title: "Find it again",
+      text: "Search every book and note, or filter by book, tag, photo, quote or voice.",
+    },
+    {
+      title: "Old notes come back",
+      text: "A few past notes appear on Home each day. No streaks, no reminders.",
+    },
+    {
+      title: "Finish with a few words",
+      text: "Write a short summary when you close a book, and find it there later.",
+    },
+  ],
+};
+
+/** Files live in public/screenshots. Replace a file with the same name and nothing here has to change. */
+export const screenshots = {
+  title: "A look inside",
+  items: [
+    { file: "home.png", caption: "Home", alt: "Home screen with the current book, its progress and a few past notes" },
+    { file: "book-details.png", caption: "Book details", alt: "A book’s page with its progress and all of its notes" },
+    { file: "note-editor.png", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
+    { file: "notes.png", caption: "All notes", alt: "Notes from every book in one place" },
+    { file: "search.png", caption: "Search", alt: "Search results across books and notes" },
+  ],
+};
+
+export const privacy = {
+  title: "Your notes stay on your phone",
+  paragraphs: [
+    "There is no account and no AfterWord server. Your books, notes, photos and recordings are stored on your device.",
+    "AfterWord goes online to look up a book by its ISBN, fetch its cover and check for updates. Your notes are never part of that.",
+    "If Google backup is on, Android may include AfterWord’s data in your own Google account.",
+    "You can export a backup file whenever you like, and keep it wherever you want.",
+  ],
+};
+
+export const install = {
+  title: "How to install",
+  intro: "AfterWord isn’t on the Play Store yet, so Android asks you to confirm a few things first.",
+  /** Shown when site.showUnverifiedInstallSteps is false. */
+  steps: [
+    { title: "Download the APK", text: "Open this page on your Android phone and tap Download APK." },
+    {
+      title: "Open the file",
+      text: "If Android asks, allow your browser to install unknown apps. That is the setting for apps from outside the Play Store.",
+    },
+    {
+      title: "If Play Protect warns you",
+      text: "It does this because AfterWord doesn’t come from the Play Store. If you’re happy to continue, choose Install anyway.",
+    },
+    {
+      title: "Add your first book",
+      text: "You’re ready to read. You can now turn the browser’s install permission off again.",
+    },
+  ],
+  /** Shown when site.showUnverifiedInstallSteps is true. Source: developer.android.com/developer-verification/guides/faq */
+  unverifiedIntro:
+    "Android now asks for a one-time setup before it installs apps from developers who haven’t registered with Google. It includes a one-day wait, and the names of settings can differ between phones.",
+  unverifiedSteps: [
+    {
+      title: "Turn on developer options",
+      text: "In Settings, open About phone and tap Build number seven times.",
+    },
+    {
+      title: "Allow apps from unverified developers",
+      text: "Find this setting in Developer options. Android checks that nobody is pressuring you to change it. If someone is, stop here.",
+    },
+    { title: "Restart your phone", text: "Unlock it again when it comes back on." },
+    {
+      title: "Come back after one day",
+      text: "Open the same setting and confirm with your fingerprint, face or PIN. You can allow these apps for 7 days or indefinitely.",
+    },
+    {
+      title: "Download and open the APK",
+      text: "Open this page on your phone and tap Download APK. If you’re happy to continue past the warning, choose Install anyway.",
+    },
+    { title: "Add your first book", text: "You’re ready to read." },
+  ],
+  updateNote:
+    "To update later, install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
+};
+
+export const feedback = {
+  title: "Tell me what you think",
+  text: "Found a problem, or have an idea? I read every email.",
+  button: "Send feedback",
+};
+
+export const footer = {
+  links: [
+    { label: "Source code", href: links.source },
+    { label: "Releases", href: links.releases },
+  ],
+  copyright: "© 2026 AfterWord",
+  analyticsNote: "This site counts visits without cookies.",
+};

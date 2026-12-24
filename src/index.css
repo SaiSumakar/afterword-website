@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/lora";
+
+/* The app's own colours and fonts. */
+@theme {
+  --color-paper: #faf9f6;
+  --color-ink: #252521;
+  --color-muted: #5f5e57;
+  --color-sage: #3e5645;
+  --color-sage-dark: #324739;
+  --color-ribbon: #8fab98;
+  --color-mist: #e8eee7;
+  --color-line: #d5d2c9;
+
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+
+  --animate-settle: settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* The bookmark from the app icon. */
+@utility ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
