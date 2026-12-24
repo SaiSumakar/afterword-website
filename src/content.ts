@@ -179,11 +179,11 @@ export const questions = {
       answer:
         "The source code is public on GitHub, so anyone can check what the app does. Only download the APK from this site or the GitHub releases page, not from a copy shared somewhere else.",
     },
-    // {
-    //   question: "Can I use it with e-books?",
-    //   answer:
-    //     "Yes. If your reading app lets you share selected text, share it to AfterWord and it becomes a quote in a new note. You can also type or photograph anything you want to keep.",
-    // },
+    {
+      question: "Can I use it with e-books?",
+      answer:
+        "Yes. If your reading app lets you share selected text, share it to AfterWord and it becomes a quote in a new note. You can also type or photograph anything you want to keep.",
+    },
     {
       question: "Can it turn a photo of a page into text?",
       answer: "No. The photo is saved with your note, so type the quote as well if you want to find it by searching.",
