@@ -10,6 +10,7 @@ import {
   install,
   links,
   privacy,
+  questions,
   screenshots,
   site,
   why,
@@ -184,6 +185,17 @@ export default function App() {
         </Section>
 
         <Install />
+
+        <Section title={questions.title} className="pt-0! sm:pt-0!">
+          <div className="grid max-w-prose gap-8">
+            {questions.items.map(({ question, answer }) => (
+              <div key={question}>
+                <h3 className="font-serif text-xl font-medium">{question}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{answer}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
 
         <Section title={feedback.title} className="pt-0! sm:pt-0!">
           <p className="max-w-prose text-lg leading-relaxed">{feedback.text}</p>

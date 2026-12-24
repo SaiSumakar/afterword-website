@@ -9,7 +9,7 @@ export const site = {
   title: "AfterWord: book notes and quotes app for Android",
   /** Google result and shared-link text. */
   description:
-    "A free Android app for readers. Catch a thought, a quote or a photo of a page in seconds, and find it again later. No account, and your notes stay on your phone.",
+    "A free, offline reading journal for Android. Save quotes, thoughts and photos of pages from physical books, and find them again in seconds. No account needed.",
   /** Describes public/og-image.png, the picture shown when the link is shared. */
   imageAlt: "The AfterWord icon, an open book with a bookmark, and the words: Some thoughts stay.",
   /** The final address without a slash at the end, e.g. "https://example.com". Shared-link images need it. */
@@ -43,7 +43,8 @@ export const downloadLabel = "Download APK";
 
 export const hero = {
   tagline: "Some thoughts stay.",
-  intro: "Catch a thought while you’re reading, find it again in seconds, and come back to it later.",
+  intro:
+    "A free, offline reading journal for Android. Catch a thought or a quote from the book in your hands, and find it again in seconds.",
   /** Update the size when you publish a new APK. */
   facts: ["Free", "Android 7 or later", "144 MB", "No account"],
   exampleNote: {
@@ -80,7 +81,7 @@ export const features = {
     },
     {
       title: "Find it again",
-      text: "Search every book and note, or filter by book, tag, photo, quote or voice.",
+      text: "Search all your books and book notes, or filter by tag, photo, quote or voice.",
     },
     {
       title: "Old notes come back",
@@ -159,6 +160,40 @@ export const install = {
   ],
   updateNote:
     "To update later, install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
+};
+
+export const questions = {
+  title: "Common questions",
+  items: [
+    {
+      question: "Does it work offline?",
+      answer:
+        "Yes. You can add books, write notes, search and read everything without a connection. You only need one to look up a book by its barcode or ISBN, fetch its cover and get updates.",
+    },
+    {
+      question: "Is there an iPhone version?",
+      answer: "Not right now. AfterWord is only available for Android.",
+    },
+    {
+      question: "Is the APK safe to install?",
+      answer:
+        "The source code is public on GitHub, so anyone can check what the app does. Only download the APK from this site or the GitHub releases page, not from a copy shared somewhere else.",
+    },
+    // {
+    //   question: "Can I use it with e-books?",
+    //   answer:
+    //     "Yes. If your reading app lets you share selected text, share it to AfterWord and it becomes a quote in a new note. You can also type or photograph anything you want to keep.",
+    // },
+    {
+      question: "Can it turn a photo of a page into text?",
+      answer: "No. The photo is saved with your note, so type the quote as well if you want to find it by searching.",
+    },
+    {
+      question: "What if I change phones?",
+      answer:
+        "Export a backup from Settings, move the file to your new phone and import it there. It includes your books, notes, photos and voice recordings.",
+    },
+  ],
 };
 
 /** The page shown for an address that doesn’t exist. */
