@@ -13,9 +13,9 @@ export const site = {
   /** Describes public/og-image.png, the picture shown when the link is shared. */
   imageAlt: "The AfterWord icon, an open book with a bookmark, and the words: Some thoughts stay.",
   /** The final address without a slash at the end, e.g. "https://example.com". Shared-link images need it. */
-  url: "",
+  url: "https://afterword-app.pages.dev",
   /** From Umami: Settings, Websites, Edit, Website ID. Empty means no analytics. */
-  umamiWebsiteId: "",
+  umamiWebsiteId: "f9bcbb7b-c55e-40da-9d79-d47d99971370",
   /**
    * Which install steps to show.
    * false: today's steps, also right after 2027 if you verify as an Android developer.
