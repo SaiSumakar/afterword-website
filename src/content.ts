@@ -16,6 +16,8 @@ export const site = {
   url: "https://afterword-app.pages.dev",
   /** From Umami: Settings, Websites, Edit, Website ID. Empty means no analytics. */
   umamiWebsiteId: "f9bcbb7b-c55e-40da-9d79-d47d99971370",
+  /** From Google Search Console, the "content" part of its HTML tag. Keep it: removing it ends the verification. */
+  googleVerification: "A54oV26jktJZ1mlaeH8bInyPZ_WOjSYDKRWcQwYXrgo",
   /**
    * Which install steps to show.
    * false: today's steps, also right after 2027 if you verify as an Android developer.

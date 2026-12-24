@@ -56,6 +56,7 @@ function readableByCrawlers(): Plugin {
         { tag: "title", children: site.title },
         meta("name", "description", site.description),
         meta("name", "theme-color", "#3E5645"),
+        ...(site.googleVerification ? [meta("name", "google-site-verification", site.googleVerification)] : []),
         meta("property", "og:type", "website"),
         meta("property", "og:site_name", site.name),
         meta("property", "og:title", site.title),
