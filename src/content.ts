@@ -95,11 +95,11 @@ export const features = {
 export const screenshots = {
   title: "A look inside",
   items: [
-    { file: "home.png", caption: "Home", alt: "Home screen with the current book, its progress and a few past notes" },
-    { file: "book-details.png", caption: "Book details", alt: "A book’s page with its progress and all of its notes" },
-    { file: "note-editor.png", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
-    { file: "notes.png", caption: "All notes", alt: "Notes from every book in one place" },
-    { file: "search.png", caption: "Search", alt: "Search results across books and notes" },
+    { file: "home.webp", caption: "Home", alt: "Home screen with the current book, its progress and a few past notes" },
+    { file: "book-details.webp", caption: "Book details", alt: "A book’s page with its progress and all of its notes" },
+    { file: "note-editor.webp", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
+    { file: "notes.webp", caption: "All notes", alt: "Notes from every book in one place" },
+    { file: "search.webp", caption: "Search", alt: "Search results across books, summaries and notes, with the matching words marked" },
   ],
 };
 

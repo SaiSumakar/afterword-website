@@ -94,18 +94,18 @@ function Screenshots() {
       <div className={container}>
         <h2 className="text-3xl leading-tight font-medium sm:text-4xl">{screenshots.title}</h2>
       </div>
-      {/* Swipes sideways until all five fit. */}
-      <div role="region" aria-label={screenshots.title} tabIndex={0} className="mt-10 snap-x scroll-px-5 overflow-x-auto pb-4 sm:scroll-px-8">
-        <ul className="mx-auto flex w-max gap-5 px-5 sm:px-8 xl:w-full xl:max-w-6xl">
+      {/* Swipes sideways; the first one lines up with the heading. */}
+      <div role="region" aria-label={screenshots.title} tabIndex={0} className="mt-10 snap-x scroll-px-(--edge) overflow-x-auto pb-6 [--edge:1.25rem] [scrollbar-color:var(--color-line)_transparent] sm:[--edge:max(2rem,calc((100%-72rem)/2+2rem))]">
+        <ul className="flex w-max gap-5 px-(--edge) sm:gap-7">
           {screenshots.items.map(({ file, caption, alt }) => (
-            <li key={file} className="w-60 shrink-0 snap-start xl:w-auto xl:flex-1 xl:shrink">
+            <li key={file} className="w-72 shrink-0 snap-start sm:w-80">
               <img
                 src={`/screenshots/${file}`}
                 alt={alt}
-                width={1080}
-                height={2400}
+                width={864}
+                height={1883}
                 loading="lazy"
-                className="h-auto w-full rounded-2xl border border-line"
+                className="h-auto w-full rounded-3xl border border-line"
               />
               <p className="mt-3 text-sm text-muted">{caption}</p>
             </li>
