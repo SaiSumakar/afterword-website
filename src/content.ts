@@ -29,6 +29,9 @@ export const site = {
 export const links = {
   download: "https://github.com/SaiSumakar/afterword-releases/releases/latest/download/AfterWord.apk",
   releases: "https://github.com/SaiSumakar/afterword-releases/releases",
+  // The repo is private for now. If it is public again, uncomment this, the footer link and the answer to
+  // "Is the APK safe to install?".
+  // source: "https://github.com/SaiSumakar/AfterWord",
 };
 
 /** Kept in two parts so the address is never written out on the page. */
@@ -175,6 +178,9 @@ export const questions = {
     },
     {
       question: "Is the APK safe to install?",
+      // With a public repo:
+      // answer:
+      //   "The source code is public on GitHub, so anyone can check what the app does. Only download the APK from this site or the GitHub releases page, not from a copy shared somewhere else.",
       answer:
         "Yes, as long as you download it from this site or the GitHub releases page, not from a copy shared somewhere else. The app stores your notes on your phone.",
     },
@@ -209,6 +215,7 @@ export const feedback = {
 
 export const footer = {
   links: [
+    // { label: "Source code", href: links.source },
     { label: "Releases", href: links.releases },
   ],
   copyright: "© 2026 AfterWord",
