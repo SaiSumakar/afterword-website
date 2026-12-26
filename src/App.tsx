@@ -104,7 +104,7 @@ function Screenshots() {
                 src={`/screenshots/${file}`}
                 alt={alt}
                 width={864}
-                height={1883}
+                height={1793}
                 loading="lazy"
                 className="h-auto w-full rounded-3xl border border-line"
               />

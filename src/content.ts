@@ -46,7 +46,7 @@ export const hero = {
   intro:
     "A free, offline reading journal for Android. Catch a thought or a quote from the book in your hands, and find it again in seconds.",
   /** Update the size when you publish a new APK. */
-  facts: ["Free", "Android 7 or later", "144 MB", "No account"],
+  facts: ["Free", "Android 7 or later", "74 MB", "No account"],
   exampleNote: {
     caption: "An example note",
     quote: "How many a man has dated a new era in his life from the reading of a book.",
@@ -77,7 +77,7 @@ export const features = {
     },
     {
       title: "Your books, in order",
-      text: "Scan a barcode to add a book, then keep track of the page you’re on.",
+      text: "Scan a barcode to add a book, keep track of the page you’re on, and pin the notes that matter most.",
     },
     {
       title: "Find it again",
@@ -111,7 +111,7 @@ export const privacy = {
   paragraphs: [
     "There is no account and no AfterWord server. Your books, notes, photos and recordings are stored on your device.",
     "AfterWord goes online to look up a book by its ISBN, fetch its cover and check for updates. Your notes are never part of that.",
-    "If Google backup is on, Android may include AfterWord’s data in your own Google account.",
+    "If Google backup is on, Android may keep your books and written notes in your own Google account. Photos, covers and recordings aren’t included, so export a backup to keep those.",
     "You can export a backup file whenever you like, and keep it wherever you want.",
   ],
 };
@@ -159,7 +159,7 @@ export const install = {
     { title: "Add your first book", text: "You’re ready to read." },
   ],
   updateNote:
-    "To update later, install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
+    "To update later, go to Settings, then Check for updates, and install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
 };
 
 export const questions = {
@@ -182,7 +182,7 @@ export const questions = {
     {
       question: "Can I use it with e-books?",
       answer:
-        "Yes. If your reading app lets you share selected text, share it to AfterWord and it becomes a quote in a new note. You can also type or photograph anything you want to keep.",
+        "Yes. If your reading app lets you share selected text, share it to AfterWord and it becomes a quote in a new note. If it doesn’t, share a screenshot instead. You can also type or photograph anything you want to keep.",
     },
     {
       question: "Can it turn a photo of a page into text?",
