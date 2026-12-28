@@ -47,8 +47,8 @@ export const hero = {
   tagline: "Some thoughts stay.",
   intro:
     "A free, offline reading journal for Android. Catch a thought or a quote from the book in your hands, and find it again in seconds.",
-  /** Update the size when you publish a new APK. */
-  facts: ["Free", "Android 7 or later", "74 MB", "No account"],
+  /** Update the version when you publish a new APK. */
+  facts: ["Version 1.2.0", "Free", "Android 7 or later", "No account"],
   exampleNote: {
     caption: "An example note",
     quote: "How many a man has dated a new era in his life from the reading of a book.",
@@ -79,11 +79,11 @@ export const features = {
     },
     {
       title: "Your books, in order",
-      text: "Scan a barcode to add a book, keep track of the page you’re on, and pin the notes that matter most.",
+      text: "Scan a barcode to add a book, keep track of the page you’re on, and group your books on shelves you name yourself.",
     },
     {
       title: "Find it again",
-      text: "Search all your books and book notes, or filter by tag, photo, quote or voice.",
+      text: "Search all your books and book notes, or filter by shelf, tag, photo, quote or voice. Pin the notes that matter most.",
     },
     {
       title: "Old notes come back",
@@ -101,10 +101,11 @@ export const screenshots = {
   title: "A look inside",
   items: [
     { file: "home.webp", caption: "Home", alt: "Home screen with the current book, its progress and a few past notes" },
-    { file: "book-details.webp", caption: "Book details", alt: "A book’s page with its progress and all of its notes" },
+    { file: "library.webp", caption: "Your shelves", alt: "The library with books grouped on shelves such as Classics, Comfort reads and Gothic" },
+    { file: "book-details.webp", caption: "Book details", alt: "A book’s page with its progress and its notes, including a photo of a page and a voice note" },
     { file: "note-editor.webp", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
-    { file: "notes.webp", caption: "All notes", alt: "Notes from every book in one place" },
-    { file: "search.webp", caption: "Search", alt: "Search results across books, summaries and notes, with the matching words marked" },
+    { file: "notes.webp", caption: "All notes", alt: "Quotes, thoughts, a photo of a page and a voice note from different books, all in one place" },
+    { file: "search.webp", caption: "Search", alt: "Search results from summaries and notes, with the matching words marked" },
   ],
 };
 
@@ -196,7 +197,7 @@ export const questions = {
     {
       question: "What if I change phones?",
       answer:
-        "Export a backup from Settings, move the file to your new phone and import it there. It includes your books, notes, photos and voice recordings.",
+        "Export a backup from Settings, move the file to your new phone and import it there. It includes your books, shelves, notes, photos and voice recordings.",
     },
   ],
 };
