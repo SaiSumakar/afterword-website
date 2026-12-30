@@ -13,8 +13,13 @@
   --color-mist: #e8eee7;
   --color-line: #d5d2c9;
 
+  /* For `max-w-measure`: about 75 letters a line in Manrope. The usual 65ch lets in nearly 90. */
+  --container-measure: 54ch;
+
   --font-sans: "Manrope Variable", system-ui, sans-serif;
   --font-serif: "Lora Variable", Georgia, serif;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 
   --animate-settle: settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 

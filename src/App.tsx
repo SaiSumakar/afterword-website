@@ -18,7 +18,7 @@ import {
 
 const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 const button =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-7 font-semibold transition-colors";
+  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-7 font-semibold transition-[color,background-color,scale] duration-160 ease-out-quint motion-safe:active:scale-97";
 
 /** `place` tells the two download buttons apart in Umami. */
 function DownloadButton({ place, className }: { place: string; className: string }) {
@@ -35,9 +35,9 @@ function DownloadButton({ place, className }: { place: string; className: string
 }
 
 /** Heading on the left and content on the right; stacked on phones. */
-function Section({ title, className = "", children }: { title: string; className?: string; children: ReactNode }) {
+function Section({ id, title, className = "", children }: { id?: string; title: string; className?: string; children: ReactNode }) {
   return (
-    <section className={`py-16 sm:py-24 ${className}`}>
+    <section id={id} className={`py-16 sm:py-24 ${className}`}>
       <div className={`${container} grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
         <h2 className="text-3xl leading-tight font-medium sm:text-4xl">{title}</h2>
         <div>{children}</div>
@@ -61,58 +61,82 @@ function Screenshot({ file, alt, first, className }: { file: string; alt: string
   );
 }
 
-/** The app with a note from it laid on top. Runs off the bottom of the sage. */
+/** The app with a note from it laid on top. The phone is a little taller than its box, so it runs off the bottom. */
 function Showcase() {
   const { caption, quote, thought, book, author } = hero.exampleNote;
   return (
-    <div className="relative mx-auto h-[33rem] w-full max-w-md lg:h-[37rem] lg:max-w-none">
+    <div className="relative mx-auto mt-auto h-[33rem] w-full max-w-md sm:h-[37rem] lg:absolute lg:right-8 lg:bottom-0 lg:h-[min(100%-3.5rem,50rem)] lg:w-[30rem] lg:max-w-none">
       <Screenshot
         first
         {...hero.screenshot}
-        className="absolute top-0 -right-5 w-[16.5rem] rounded-3xl shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)] sm:right-0 lg:w-[18.25rem]"
+        className="absolute top-0 -right-5 h-[calc(100%+1.25rem)]! w-auto max-w-none rounded-3xl shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)] sm:right-0"
       />
-      <figure className="absolute bottom-3 left-0 w-56 animate-settle sm:bottom-5 sm:w-72 lg:-left-10 lg:w-[19rem]">
-        <div className="relative rounded-2xl rounded-tl-md bg-paper px-5 pt-10 pb-5 text-ink shadow-[0_24px_50px_-18px_rgb(0_0_0/0.55)] sm:px-6 sm:pt-12 sm:pb-6">
-          <div aria-hidden="true" className="ribbon absolute top-0 right-6 h-11 w-6 bg-ribbon" />
-          <blockquote className="font-serif leading-snug sm:text-lg sm:leading-relaxed">“{quote}”</blockquote>
-          <p className="mt-3 text-sm leading-normal">{thought}</p>
-          <p className="mt-4 text-sm text-muted">
-            <cite className="font-semibold text-ink not-italic">{book}</cite> by {author}
-          </p>
-        </div>
-        <figcaption className="mt-2 text-xs text-mist sm:text-sm">{caption}</figcaption>
+      {/* Halfway down: just under "Add a thought", which has to stay in view. */}
+      <figure className="absolute top-1/2 left-0 w-64 animate-settle rounded-2xl rounded-tl-md bg-paper px-5 pt-5 pb-5 text-ink shadow-[0_24px_50px_-18px_rgb(0_0_0/0.55)] sm:w-72 sm:px-6 lg:right-[10.75rem] lg:left-auto xl:w-[19rem]">
+        <div aria-hidden="true" className="ribbon absolute top-0 right-6 h-11 w-6 bg-ribbon" />
+        <figcaption className="text-xs text-muted">{caption}</figcaption>
+        <blockquote className="mt-4 font-serif leading-snug sm:text-lg sm:leading-relaxed">“{quote}”</blockquote>
+        <p className="mt-3 text-sm leading-normal">{thought}</p>
+        <p className="mt-3 text-sm text-muted">
+          <cite className="font-semibold text-ink not-italic">{book}</cite> by {author}
+        </p>
       </figure>
     </div>
   );
 }
 
+function Logo() {
+  return (
+    <div className="flex items-center gap-3">
+      <img src="/logo.png" alt="" width={40} height={40} />
+      <span className="text-lg font-semibold">{site.name}</span>
+    </div>
+  );
+}
+
+/** Fills the window, whatever its height. On a computer everything in it fits there too. */
 function Hero() {
   return (
-    <header className="overflow-hidden bg-sage text-paper">
-      <div className={container}>
-        <div className="flex items-center gap-3 py-6">
-          <img src="/logo.png" alt="" width={40} height={40} />
-          <span className="text-lg font-semibold">{site.name}</span>
-        </div>
-        <div className="grid items-center gap-14 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-20 lg:pt-12">
-          <div className="lg:pb-20">
-            <h1>
-              <span className="block text-5xl leading-[1.08] font-medium tracking-tight sm:text-6xl xl:text-7xl">
-                {hero.tagline}
-              </span>{" "}
-              <span className="mt-5 block font-sans text-lg leading-snug font-semibold text-balance sm:text-xl">{hero.kind}</span>
-            </h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-mist">{hero.intro}</p>
-            <DownloadButton place="hero" className="mt-9 bg-paper text-sage hover:bg-mist" />
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-mist">
-              {hero.facts.map((fact) => (
-                <li key={fact}>{fact}</li>
-              ))}
-            </ul>
+    <header className="relative flex min-h-svh flex-col overflow-hidden bg-sage text-paper lg:min-h-[max(38.5rem,100svh)]">
+      <div className={`${container} relative flex flex-1 flex-col pt-5`}>
+        <Logo />
+        <div className="pt-10 pb-12 sm:pt-14 lg:my-auto lg:py-6">
+          <h1>
+            <span className="block text-5xl leading-[1.08] font-medium tracking-tight sm:text-6xl lg:text-[3.5rem] xl:text-7xl">
+              {hero.tagline}
+            </span>{" "}
+            <span className="mt-4 block font-sans text-lg leading-snug font-semibold text-balance sm:text-xl">{hero.kind}</span>
+          </h1>
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-mist lg:max-w-sm xl:max-w-md">{hero.intro}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <DownloadButton place="hero" className="bg-paper text-sage hover:bg-mist" />
+            <a href="#install" className="inline-flex min-h-12 items-center px-2 font-semibold underline-offset-4 hover:underline">
+              {install.title}
+            </a>
           </div>
-          <Showcase />
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-mist">
+            {hero.facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+          {/* An APK is no use on a computer. */}
+          <div className="mt-6 hidden items-center gap-4 lg:pointer-fine:flex">
+            <img src="/qr.svg" alt="" width={116} height={116} className="rounded-lg" />
+            <p className="max-w-48 text-sm leading-normal text-mist">{hero.scan}</p>
+          </div>
         </div>
+        <Showcase />
       </div>
+      {/* Beside the phone, so only where there is room. Elsewhere the phone, cut off at the bottom, shows there is more. */}
+      <a
+        href="#why"
+        aria-label={`${hero.more}: ${why.title}`}
+        className="absolute right-6 bottom-6 hidden size-12 items-center justify-center rounded-full border border-paper/40 transition-colors hover:bg-paper/10 xl:flex"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2">
+          <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
     </header>
   );
 }
@@ -126,7 +150,7 @@ function Feature({ feature: { title, file, alt, items }, flipped }: { feature: (
       </div>
       <div>
         <h2 className="text-3xl leading-tight font-medium sm:text-4xl">{title}</h2>
-        <ul className="mt-7 grid max-w-prose gap-6 lg:mt-9">
+        <ul className="mt-7 grid max-w-measure gap-6 lg:mt-9">
           {items.map((item) => (
             <li key={item.title}>
               <h3 className="font-serif text-xl font-medium">{item.title}</h3>
@@ -147,7 +171,7 @@ function Arrow({ label, back, off, onClick }: { label: string; back?: boolean; o
       // Not `disabled`, which would drop the keyboard's place at the last picture.
       aria-disabled={off}
       onClick={onClick}
-      className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-sage text-sage transition-[opacity,background-color] hover:bg-mist aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:bg-transparent"
+      className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-sage text-sage transition-[opacity,background-color,scale] duration-160 ease-out-quint hover:bg-mist motion-safe:active:scale-97 aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:scale-100 aria-disabled:hover:bg-transparent"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2">
         <path d={back ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"} strokeLinecap="round" strokeLinejoin="round" />
@@ -215,8 +239,8 @@ function Install() {
   const unverified = site.showUnverifiedInstallSteps;
   const steps = unverified ? install.unverifiedSteps : install.steps;
   return (
-    <Section title={install.title}>
-      <p className="max-w-prose text-lg leading-relaxed">{unverified ? install.unverifiedIntro : install.intro}</p>
+    <Section id="install" title={install.title}>
+      <p className="max-w-measure text-lg leading-relaxed">{unverified ? install.unverifiedIntro : install.intro}</p>
       <ol className="mt-10 grid gap-8">
         {steps.map(({ title, text }, i) => (
           <li key={title} className="flex gap-5">
@@ -226,7 +250,7 @@ function Install() {
             >
               {i + 1}
             </span>
-            <div className="max-w-prose pt-1">
+            <div className="max-w-measure pt-1">
               <h3 className="font-semibold">{title}</h3>
               <p className="mt-1 leading-relaxed text-muted">{text}</p>
             </div>
@@ -234,7 +258,7 @@ function Install() {
         ))}
       </ol>
       <DownloadButton place="install" className="mt-10 bg-sage text-paper hover:bg-sage-dark" />
-      <p className="mt-6 max-w-prose text-sm leading-relaxed text-muted">{install.updateNote}</p>
+      <p className="mt-6 max-w-measure text-sm leading-relaxed text-muted">{install.updateNote}</p>
     </Section>
   );
 }
@@ -265,16 +289,48 @@ function openFeedbackEmail() {
   window.location.href = `mailto:${user}@${domain}?subject=${encodeURIComponent(subject)}`;
 }
 
+/** The last page, with the bookmark from the app icon in it. */
+function Footer() {
+  return (
+    <footer className="bg-sage text-paper">
+      <div className={`${container} relative pt-16 pb-8 sm:pt-20`}>
+        <div aria-hidden="true" className="ribbon absolute top-0 right-5 h-20 w-10 bg-ribbon sm:right-8 sm:h-24 sm:w-12" />
+        <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between md:pt-10">
+          <p className="pr-16 font-serif text-4xl leading-tight font-medium tracking-tight sm:text-6xl md:pr-0 xl:text-7xl">{footer.closing}</p>
+          <DownloadButton place="footer" className="bg-paper text-sage hover:bg-mist md:mb-2" />
+        </div>
+        <div className="mt-14 flex flex-col gap-x-10 gap-y-6 border-t border-paper/20 pt-8 md:flex-row md:items-center md:justify-between">
+          <Logo />
+          <ul className="-mx-2 flex flex-col gap-x-5 font-semibold sm:flex-row">
+            {footer.links.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:underline">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-mist">
+          <p>{footer.copyright}</p>
+          {site.umamiWebsiteId && <p>{footer.analyticsNote}</p>}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export default function App() {
   return (
     <div className="bg-paper font-sans text-ink">
       <Hero />
       <main>
-        <Section title={why.title}>
-          <div className="grid max-w-prose gap-5 text-lg leading-relaxed">
+        <Section id="why" title={why.title}>
+          <div className="grid max-w-measure gap-5 text-lg leading-relaxed">
             {why.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
+            <p className="font-serif text-xl">{why.signature}</p>
           </div>
         </Section>
 
@@ -287,7 +343,7 @@ export default function App() {
         <Screenshots />
 
         <Section title={privacy.title} className="bg-mist">
-          <div className="grid max-w-prose gap-5 text-lg leading-relaxed">
+          <div className="grid max-w-measure gap-5 text-lg leading-relaxed">
             {privacy.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
@@ -296,8 +352,8 @@ export default function App() {
 
         <Install />
 
-        <Section title={questions.title} className="pt-0! sm:pt-0!">
-          <div className="max-w-prose divide-y divide-line border-y border-line">
+        <Section id="questions" title={questions.title} className="pt-0! sm:pt-0!">
+          <div className="max-w-measure divide-y divide-line border-y border-line">
             {questions.items.map(({ question, answer }) => (
               <Question key={question} question={question} answer={answer} />
             ))}
@@ -305,7 +361,7 @@ export default function App() {
         </Section>
 
         <Section title={feedback.title} className="pt-0! sm:pt-0!">
-          <p className="max-w-prose text-lg leading-relaxed">{feedback.text}</p>
+          <p className="max-w-measure text-lg leading-relaxed">{feedback.text}</p>
           <button
             type="button"
             onClick={openFeedbackEmail}
@@ -317,23 +373,7 @@ export default function App() {
         </Section>
       </main>
 
-      <footer className="bg-sage text-sm text-mist">
-        <div className={`${container} flex flex-col gap-5 py-10 sm:flex-row sm:items-center sm:justify-between`}>
-          <div>
-            <p>{footer.copyright}</p>
-            {site.umamiWebsiteId && <p className="mt-1">{footer.analyticsNote}</p>}
-          </div>
-          <ul className="-mx-2 flex flex-wrap gap-x-4">
-            {footer.links.map(({ label, href }) => (
-              <li key={href}>
-                <a href={href} className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:underline">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

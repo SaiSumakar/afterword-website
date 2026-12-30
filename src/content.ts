@@ -29,6 +29,7 @@ export const site = {
 };
 
 export const links = {
+  /** public/qr.svg holds this link too: make a new one if it changes. */
   download: "https://github.com/SaiSumakar/afterword-releases/releases/latest/download/AfterWord.apk",
   releases: "https://github.com/SaiSumakar/afterword-releases/releases",
   // The repo is private for now. If it is public again, uncomment this, the footer link and the answer to
@@ -53,6 +54,10 @@ export const hero = {
     "AfterWord is a reading journal. Keep track of your books, catch a thought or a quote while you read, and find it again in seconds.",
   /** Update the version when you publish a new APK. */
   facts: ["Version 1.2.0", "Android 7 or later", "No account"],
+  /** Beside the QR code, on computers only. */
+  scan: "On a computer? Scan this with your Android phone to download the APK.",
+  /** Read out by screen readers for the arrow at the bottom. */
+  more: "More below",
   screenshot: { file: "home.webp", alt: "Home screen with the current book, its progress and a few past notes" },
   exampleNote: {
     caption: "An example note",
@@ -69,6 +74,7 @@ export const why = {
     "I love reading physical books, and I’m always finding a line I like or having a thought I want to hold on to. I tried highlighting. But a highlight lives inside the book, so if the book is lost, or on a shelf somewhere else, everything I marked is there too.",
     "So I built AfterWord. It’s an easy way to capture a thought or a quote, search through all of them later, and keep track of what I’m reading, all in one place.",
   ],
+  signature: "Sai Sumakar",
 };
 
 /** What the app does, in parts. Each has a picture from public/screenshots beside it. */
@@ -127,7 +133,7 @@ export const screenshots = {
   items: [
     { file: "book-details.webp", caption: "Book details", alt: "A book’s page with its progress and its notes, including a photo of a page and a voice note" },
     { file: "note-editor.webp", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
-    { file: "finish.webp", caption: "Finishing a book", alt: "The screen for finishing a book: its cover with scraps of paper flying around it, its 400 pages and a quote kept from it" },
+    { file: "finish.webp", caption: "Finishing a book", alt: "The screen for finishing a book: its cover with scraps of paper flying around it, its 317 pages and a quote kept from it" },
     { file: "search.webp", caption: "Search", alt: "Search results from summaries and notes, with the matching words marked" },
   ],
 };
@@ -261,7 +267,11 @@ export const feedback = {
 };
 
 export const footer = {
+  /** One of the headings the app shows when you finish a book. */
+  closing: "Last page turned.",
   links: [
+    { label: install.title, href: "#install" },
+    { label: questions.title, href: "#questions" },
     // { label: "Source code", href: links.source },
     { label: "Releases", href: links.releases },
   ],
