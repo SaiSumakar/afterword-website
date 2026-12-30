@@ -49,13 +49,32 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
 }
 
+/* A <details> whose content glides open and shut. Older browsers show it at once. */
+@utility glide {
+  &::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 300ms allow-discrete;
+  }
+  &[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  & > :not(summary) {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   *,
   ::before,
-  ::after {
+  ::after,
+  ::details-content {
     animation: none !important;
     transition: none !important;
   }

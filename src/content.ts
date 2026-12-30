@@ -5,11 +5,13 @@
 
 export const site = {
   name: "AfterWord",
+  /** Tells search engines apart from the other apps called Afterword. Not shown on the page. */
+  alternateName: "AfterWord: Book Notes",
   /** Browser tab, Google result and shared-link title. */
-  title: "AfterWord: book notes and quotes app for Android",
+  title: "AfterWord: reading tracker and book notes for Android",
   /** Google result and shared-link text. */
   description:
-    "A free, offline reading journal for Android. Save quotes, thoughts and photos of pages from physical books, and find them again in seconds. No account needed.",
+    "AfterWord is an offline reading journal for Android. Track your books, and keep quotes, thoughts and photos of pages from them. No account needed.",
   /** Describes public/og-image.png, the picture shown when the link is shared. */
   imageAlt: "The AfterWord icon, an open book with a bookmark, and the words: Some thoughts stay.",
   /** The final address without a slash at the end, e.g. "https://example.com". Shared-link images need it. */
@@ -45,10 +47,13 @@ export const downloadLabel = "Download APK";
 
 export const hero = {
   tagline: "Some thoughts stay.",
+  /** Part of the main heading: says plainly what this is, for people and for search engines. */
+  kind: "A reading tracker and book notes app for Android",
   intro:
-    "A free, offline reading journal for Android. Catch a thought or a quote from the book in your hands, and find it again in seconds.",
+    "AfterWord is a reading journal. Keep track of your books, catch a thought or a quote while you read, and find it again in seconds.",
   /** Update the version when you publish a new APK. */
-  facts: ["Version 1.2.0", "Free", "Android 7 or later", "No account"],
+  facts: ["Version 1.2.0", "Android 7 or later", "No account"],
+  screenshot: { file: "home.webp", alt: "Home screen with the current book, its progress and a few past notes" },
   exampleNote: {
     caption: "An example note",
     quote: "How many a man has dated a new era in his life from the reading of a book.",
@@ -66,45 +71,63 @@ export const why = {
   ],
 };
 
-export const features = {
-  title: "What it does",
-  items: [
-    {
-      title: "Catch it before it’s gone",
-      text: "Write, photograph a page or record your voice, one tap from Home.",
-    },
-    {
-      title: "Quotes beside your thoughts",
-      text: "Keep the author’s words and your own together, with the page number.",
-    },
-    {
-      title: "Your books, in order",
-      text: "Scan a barcode to add a book, keep track of the page you’re on, and group your books on shelves you name yourself.",
-    },
-    {
-      title: "Find it again",
-      text: "Search all your books and book notes, or filter by shelf, tag, photo, quote or voice. Pin the notes that matter most.",
-    },
-    {
-      title: "Old notes come back",
-      text: "A few past notes appear on Home each day. No streaks, no reminders.",
-    },
-    {
-      title: "Finish with a few words",
-      text: "Write a short summary when you close a book, and find it there later.",
-    },
-  ],
-};
+/** What the app does, in parts. Each has a picture from public/screenshots beside it. */
+export const features = [
+  {
+    title: "Your thoughts",
+    file: "notes.webp",
+    alt: "Quotes, thoughts, a photo of a page and a voice note from different books, all in one place",
+    items: [
+      {
+        title: "Catch it before it’s gone",
+        text: "Write, photograph a page or record your voice, one tap from Home.",
+      },
+      {
+        title: "Quotes beside your thoughts",
+        text: "Keep the author’s words and your own together, with the page number.",
+      },
+      {
+        title: "Find it again",
+        text: "Search all your books and notes, or start from your quotes, photos, voice notes or summaries. Filter by shelf or tag, and pin the notes that matter most.",
+      },
+      {
+        title: "Old notes come back",
+        text: "A few past notes appear on Home each day. No streaks, no reminders.",
+      },
+    ],
+  },
+  {
+    title: "Your books",
+    file: "library.webp",
+    alt: "The library with books grouped on shelves such as Classics, Comfort reads and Gothic",
+    items: [
+      {
+        title: "Your books, in order",
+        text: "Scan a barcode or type a book in. Mark it as want to read, reading, finished or stopped, and group your books on shelves you name yourself.",
+      },
+      {
+        title: "Know where you are",
+        text: "Update your page and see how far you’ve read. A note with a page number moves your progress forward too.",
+      },
+      {
+        title: "Decide what’s next",
+        text: "Keep up to three books in Up next. When you’re between books, start one from Home with a tap.",
+      },
+      {
+        title: "Finish with a few words",
+        text: "Finishing a book gets a small moment of its own, with a line from your quotes if you kept one. Write or record a short summary then, or whenever you’re ready.",
+      },
+    ],
+  },
+];
 
 /** Files live in public/screenshots. Replace a file with the same name and nothing here has to change. */
 export const screenshots = {
   title: "A look inside",
   items: [
-    { file: "home.webp", caption: "Home", alt: "Home screen with the current book, its progress and a few past notes" },
-    { file: "library.webp", caption: "Your shelves", alt: "The library with books grouped on shelves such as Classics, Comfort reads and Gothic" },
     { file: "book-details.webp", caption: "Book details", alt: "A book’s page with its progress and its notes, including a photo of a page and a voice note" },
     { file: "note-editor.webp", caption: "Writing a note", alt: "The note editor with a quote and a thought" },
-    { file: "notes.webp", caption: "All notes", alt: "Quotes, thoughts, a photo of a page and a voice note from different books, all in one place" },
+    { file: "finish.webp", caption: "Finishing a book", alt: "The screen for finishing a book: its cover with scraps of paper flying around it, its 400 pages and a quote kept from it" },
     { file: "search.webp", caption: "Search", alt: "Search results from summaries and notes, with the matching words marked" },
   ],
 };
@@ -115,7 +138,7 @@ export const privacy = {
     "There is no account and no AfterWord server. Your books, notes, photos and recordings are stored on your device.",
     "AfterWord goes online to look up a book by its ISBN, fetch its cover and check for updates. Your notes are never part of that.",
     "If Google backup is on, Android may keep your books and written notes in your own Google account. Photos, covers and recordings aren’t included, so export a backup to keep those.",
-    "You can export a backup file whenever you like, and keep it wherever you want.",
+    "You can export a backup file whenever you like, and keep it wherever you want. You can also delete everything from Settings.",
   ],
 };
 
@@ -162,16 +185,29 @@ export const install = {
     { title: "Add your first book", text: "You’re ready to read." },
   ],
   updateNote:
-    "To update later, go to Settings, then Check for updates, and install the new version over the old one. Your notes are kept, but export a backup first to be safe.",
+    "Small updates arrive on their own: AfterWord downloads them when you open it, and uses them the next time. For a new version, go to Settings, then Check for updates, and install it over the old one. Your notes are kept, but export a backup first to be safe.",
 };
 
 export const questions = {
   title: "Common questions",
   items: [
     {
-      question: "Does it work offline?",
+      question: "Is it free?",
+      answer: "Yes, it’s free to use now. Just download the APK from this site and install it.",
+    },
+    {
+      question: "Can I use it offline?",
       answer:
         "Yes. You can add books, write notes, search and read everything without a connection. You only need one to look up a book by its barcode or ISBN, fetch its cover and get updates.",
+    },
+    {
+      question: "Can I use it just to keep track of my books?",
+      answer:
+        "Yes. Add your books, set where you are with each one and update your page as you read. Notes are optional. There are no reading goals, streaks or charts.",
+    },
+    {
+      question: "Can I import my books from Goodreads or Kindle?",
+      answer: "No. You add books one at a time, by scanning the barcode or typing them in.",
     },
     {
       question: "Is there an iPhone version?",
@@ -195,9 +231,19 @@ export const questions = {
       answer: "No. The photo is saved with your note, so type the quote as well if you want to find it by searching.",
     },
     {
+      question: "Can I read my notes without the app?",
+      answer:
+        "Yes. A backup is a zip file, and inside it is a text file with all your written notes, sorted by book. Any text app can open it.",
+    },
+    {
       question: "What if I change phones?",
       answer:
         "Export a backup from Settings, move the file to your new phone and import it there. It includes your books, shelves, notes, photos and voice recordings.",
+    },
+    {
+      question: "Is this the same as other apps called Afterword?",
+      answer:
+        "No. A few apps share the name, and they aren’t connected to this one. This AfterWord is a reading tracker and book notes app for Android. You can get it from this site and its GitHub releases page.",
     },
   ],
 };

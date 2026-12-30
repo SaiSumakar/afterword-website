@@ -4,12 +4,31 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { defineConfig, runnerImport, type HtmlTagDescriptor, type Plugin } from "vite";
 
-import { notFound, site } from "./src/content.ts";
+import { links, notFound, site } from "./src/content.ts";
 
 const meta = (key: "name" | "property", id: string, content: string): HtmlTagDescriptor => ({
   tag: "meta",
   attrs: { [key]: id, content },
 });
+
+/** For search engines and AI assistants: which site and which app this is. Only what the page itself says. */
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: site.name, alternateName: site.alternateName, url: `${site.url}/` },
+    {
+      "@type": "SoftwareApplication",
+      name: site.name,
+      alternateName: site.alternateName,
+      description: site.description,
+      url: `${site.url}/`,
+      image: `${site.url}/og-image.png`,
+      operatingSystem: "ANDROID",
+      applicationCategory: "LifestyleApplication",
+      downloadUrl: links.download,
+    },
+  ],
+}).replace(/</g, "\\u003c");
 
 const EMPTY_ROOT = '<div id="root"></div>';
 
@@ -56,6 +75,8 @@ function readableByCrawlers(): Plugin {
         { tag: "title", children: site.title },
         meta("name", "description", site.description),
         meta("name", "theme-color", "#3E5645"),
+        // Lets Google show a large picture beside the result.
+        meta("name", "robots", "max-image-preview:large"),
         ...(site.googleVerification ? [meta("name", "google-site-verification", site.googleVerification)] : []),
         meta("property", "og:type", "website"),
         meta("property", "og:site_name", site.name),
@@ -67,7 +88,11 @@ function readableByCrawlers(): Plugin {
         meta("property", "og:image:alt", site.imageAlt),
         meta("name", "twitter:card", "summary_large_image"),
         ...(site.url
-          ? [meta("property", "og:url", `${site.url}/`), { tag: "link", attrs: { rel: "canonical", href: `${site.url}/` } }]
+          ? [
+              meta("property", "og:url", `${site.url}/`),
+              { tag: "link", attrs: { rel: "canonical", href: `${site.url}/` } },
+              { tag: "script", attrs: { type: "application/ld+json" }, children: structuredData },
+            ]
           : []),
         // Only in real builds, so working on the site is never counted as a visit.
         ...(building && site.umamiWebsiteId
