@@ -330,7 +330,7 @@ export default function App() {
             {why.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
-            <p className="font-serif text-xl">{why.signature}</p>
+            {/* <p className="font-serif text-xl">{why.signature}</p> */}
           </div>
         </Section>
 

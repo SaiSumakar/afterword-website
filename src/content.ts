@@ -74,6 +74,7 @@ export const why = {
     "I love reading physical books, and I’m always finding a line I like or having a thought I want to hold on to. I tried highlighting. But a highlight lives inside the book, so if the book is lost, or on a shelf somewhere else, everything I marked is there too.",
     "So I built AfterWord. It’s an easy way to capture a thought or a quote, search through all of them later, and keep track of what I’m reading, all in one place.",
   ],
+  // signature: "",
   // signature: "Sai Sumakar",
 };
 
