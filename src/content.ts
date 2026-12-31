@@ -6,9 +6,9 @@
 export const site = {
   name: "AfterWord",
   /** Tells search engines apart from the other apps called Afterword. Not shown on the page. */
-  alternateName: "AfterWord: Book Notes",
+  alternateName: "AfterWord: Reading Journal",
   /** Browser tab, Google result and shared-link title. */
-  title: "AfterWord: reading tracker and book notes for Android",
+  title: "AfterWord: Reading Journal and Book Notes for Android",
   /** Google result and shared-link text. */
   description:
     "AfterWord is an offline reading journal for Android. Track your books, and keep quotes, thoughts and photos of pages from them. No account needed.",
