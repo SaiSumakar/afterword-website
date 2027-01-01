@@ -39,7 +39,7 @@ export const links = {
 
 /** Kept in two parts so the address is never written out on the page. */
 export const feedbackEmail = {
-  user: "dev.apps.support",
+  user: "afterword.dev",
   domain: "gmail.com",
   subject: "Feedback about AfterWord",
 };
